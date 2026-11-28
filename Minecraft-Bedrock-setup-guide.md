@@ -22,14 +22,20 @@ Want more than one version? Drop another version's `.Appx` and choose **Keep bot
 
 ## From a terminal
 
-This example will setup and run Minecraft Bedrock 1.21.114.01. Change version numbers and folders as required to match your .Appx download.
+This example sets up and runs Minecraft Bedrock 1.21.114.01. Change the file name to match your `.Appx` download.
 
-    mkdir ~/Games
-    cd ~/Games
+    mkdir -p ~/Games && cd ~/Games
     git clone https://github.com/geoffwoollams/wine-uwp.git
-    cd wine-uwp/
+    cd wine-uwp
     scripts/fetch-release.sh
-    unzip "$HOME/Downloads/Release 1.21.114.01.appx" -d ~/Games/Minecraft-1.21.114.01
-    scripts/setup-prefix.sh ~/Games/Minecraft-1.21.114.01/
+    scripts/run-app.sh "$HOME/Downloads/Release 1.21.114.01.appx"
+
+The first time, `run-app.sh` unpacks the `.Appx` (into `~/.local/share/wine-uwp/packages`) and sets it up, then starts it. After that, start it with:
+
     scripts/run-app.sh Microsoft.MinecraftUWP
 
+To keep several versions side by side, each with its own worlds and settings, set each one up with a name for it, then switch between them:
+
+    scripts/setup-prefix.sh "$HOME/Downloads/Release 1.21.114.01.appx" --data-slot 1.21.114.01
+    scripts/setup-prefix.sh "$HOME/Downloads/Release 1.19.83.1.appx" --data-slot 1.19.83.1
+    scripts/setup-prefix.sh --switch Microsoft.MinecraftUWP 1.21.114.01
