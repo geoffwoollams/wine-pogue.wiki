@@ -4,7 +4,7 @@ The apps and games tested with wine-pogue, by package type. Tried one that isn't
 
 ✅ Playable · ⚠️ Partly works · ❌ Not yet
 
-<!-- Each tested app goes in the section for its package type (from its manifest): UWP for Windows 10 and 11 (TargetDeviceFamily Windows.Universal or Windows.Desktop), GDK games (a MicrosoftGame.config), Windows 8 and 8.1 (OSMinVersion 6.2 or 6.3), WinUI 3 (Windows App SDK), Windows Phone 8.1 and Windows 10 Mobile (Windows.Mobile), Windows Phone 7 and 8.0 (.xap), Windows 3.x, Windows 95 and DOS. Keep each status short: "Playable", or a few words on what works so far. -->
+<!-- Each tested app goes in the section for its package type (from its manifest): UWP for Windows 10 and 11 (TargetDeviceFamily Windows.Universal or Windows.Desktop), GDK games (a MicrosoftGame.config), Windows 8 and 8.1 (OSMinVersion 6.2 or 6.3), WinUI 3 (Windows App SDK), Windows Phone 8.1 and Windows 10 Mobile (Windows.Mobile), Windows Phone 7 and 8.0 (.xap), Windows 3.x, Windows 95 and DOS games and apps. Keep each status short: "Playable", or a few words on what works so far. -->
 
 ## UWP apps (Windows 10 and 11)
 
@@ -92,7 +92,7 @@ The apps and games tested with wine-pogue, by package type. Tried one that isn't
 | ❌ | Angry Birds Go! | Needs its developer's servers, which are gone |
 | ✅ | AC Pirates | Playable: the first mission sails |
 
-## Windows 3.x, Windows 95 and DOS games
+## Windows 3.x, Windows 95 and DOS games and apps
 
 | | App | Status |
 |---|---|---|
@@ -105,8 +105,24 @@ The apps and games tested with wine-pogue, by package type. Tried one that isn't
 | ✅ | Microsoft Entertainment Pack 1 (Windows 3.x): Tetris, Minesweeper, Cruel, Golf, TicTactics, Taipei, IdleWild, Pegged | Playable; also inside Windows 3.1 in DOSBox-X |
 | ✅ | Microsoft Entertainment Pack 2 (Windows 3.x): FreeCell, JigSawed, Pipe Dream, RattlerRace, Rodent's Revenge, Stones, Tut's Tomb | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
 | ✅ | Microsoft Entertainment Pack 3 (Windows 3.x): Fuji Golf, Klotski, LifeGenesis, TetraVex, TriPeaks, WordZap | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
-| ✅ | Microsoft Entertainment Pack 4 (Windows 3.x): JezzBall, Chip's Challenge, Chess, Go Figure!, Dr. Black Jack | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ⚠️ | Microsoft Entertainment Pack 4 (Windows 3.x): JezzBall, Chip's Challenge, Chess, Go Figure!, Dr. Black Jack, Tic Tac Drop | Playable except Tic Tac Drop, which draws nothing (it works inside Windows 3.1 in DOSBox-X); its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
 | ✅ | Best of Microsoft Entertainment Pack (Windows 3.x) | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ✅ | Microsoft Golf 1.0 (Windows 3.x) | Playable; the extra courses disk isn't installed by its setup (copy its .CRS files into the Golf folder) |
+| ✅ | Johnny Castaway screen saver (Windows 3.x) | Works; after its setup, press Stop in the add dialog (a setup helper stays open) |
+| ✅ | Microsoft Office 4.3 (Windows 3.x): Word 6.0, Excel 5.0, PowerPoint 4.0, Access 2.0 | The programs work (documents, formulas, slides, databases); its setup ends with "Setup was not completed successfully" after copying everything, and PowerPoint has to be added by hand |
+| ✅ | Microsoft Works 3.0 (Windows 3.x) | Works: documents, Save As |
+| ⚠️ | Microsoft Money 3.0 (Windows 3.x) | Installs and starts; the account register works, but typing in some fields doesn't show |
+| ⚠️ | Microsoft Publisher 2.0 (Windows 3.x) | Starts, menus and typing work; its PageWizards and Cue Cards say they can't talk to Publisher |
+| ❌ | Microsoft Bob (Windows 3.x) | Installs, then a black screen |
+| ❌ | WordPerfect 6.1 (Windows 3.x) | Its setup stops at "Unable to run MFWIN20.EXE" |
+| ✅ | Paint Shop Pro 3.11 (Windows 3.x) | Works |
+| ✅ | Adobe Photoshop 3.0 (Windows 3.x / Win32s) | Works |
+| ✅ | Adobe Acrobat Reader 3.01, 16-bit (Windows 3.x) | Works with `WINE_WINVER=win31` in its environment variables (as Windows 95 it refuses to run) |
+| ✅ | Netscape Navigator 4.08, 16-bit (Windows 3.x) | Works: browses pages; its setup shows an error at the very end, the install is fine |
 | ✅ | WinZip 6.3, 16-bit (Windows 3.x) | Works: installs, opens zip files |
+| ✅ | WinRAR 2.06 (Windows 3.x / Win32s) | Works: makes archives |
+| ⚠️ | QuickTime 2.1.2 (Windows 3.x) | Installs; Movie Player opens a movie but doesn't play it |
+| ⚠️ | Media Player 5.2 beta (Windows 3.x) | Installs and starts with `WINE_WINVER=win31`; doesn't play AVI or WAV files |
 | ✅ | Microsoft Golf 2.0 (Windows 95) | Playable |
+| ⚠️ | Microsoft Encarta 95 (Windows 95) | Installs; articles and pictures work when its CD folder is set up as a drive letter by hand (Pogue can't give it the CD yet) |
 | ✅ | Myst (Windows 95) | Playable, full screen in 256 colours |
