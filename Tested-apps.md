@@ -102,4 +102,11 @@ The apps and games tested with wine-pogue, by package type. Tried one that isn't
 | ✅ | One Must Fall 2097 (DOS) | Playable |
 | ✅ | SkiFree (Windows 3.x) | Playable |
 | ✅ | Maxwell's Maniac (Windows 3.x) | Playable |
+| ✅ | Microsoft Entertainment Pack 1 (Windows 3.x): Tetris, Minesweeper, Cruel, Golf, TicTactics, Taipei, IdleWild, Pegged | Playable; also inside Windows 3.1 in DOSBox-X |
+| ✅ | Microsoft Entertainment Pack 2 (Windows 3.x): FreeCell, JigSawed, Pipe Dream, RattlerRace, Rodent's Revenge, Stones, Tut's Tomb | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ✅ | Microsoft Entertainment Pack 3 (Windows 3.x): Fuji Golf, Klotski, LifeGenesis, TetraVex, TriPeaks, WordZap | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ✅ | Microsoft Entertainment Pack 4 (Windows 3.x): JezzBall, Chip's Challenge, Chess, Go Figure!, Dr. Black Jack | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ✅ | Best of Microsoft Entertainment Pack (Windows 3.x) | Playable; its setup works in Pogue's add dialog and inside Windows 3.1 in DOSBox-X |
+| ✅ | WinZip 6.3, 16-bit (Windows 3.x) | Works: installs, opens zip files |
+| ✅ | Microsoft Golf 2.0 (Windows 95) | Playable |
 | ✅ | Myst (Windows 95) | Playable, full screen in 256 colours |
