@@ -30,12 +30,26 @@ build/wine-root/usr/local/bin/wine --version
 - clones Wine at `WINE_TAG` (from `scripts/common.sh`) into `build/src/wine`;
 - applies every patch in `patches/wine/`, in order, to a copy of the tag (`build/src/wine-patched`), and copies only the files that differ into `build/src/wine`, so `make` rebuilds only what changed;
 - builds FFmpeg and dav1d (`scripts/build-ffmpeg.sh`) and the ARM JIT (`scripts/build-dynarmic.sh`) the first time, or when their versions change;
-- fetches QuickJS, Babel and the web polyfills, and Wine Gecko (checked against pinned checksums);
-- configures and builds Wine in the `docker/Dockerfile.wine` container, and installs it into `build/wine-root`.
+- configures and builds Wine in the `docker/Dockerfile.wine` container, and installs it into `build/wine-root`;
+- adds Electron (`ELECTRON_VERSION`, checked against its pinned checksum), which shows the web pages in apps.
 
 Its version comes out as `wine-<WINE_TAG without wine->-pogue<POGUE_VERSION>`, for example `wine-12.0-rc2-pogue18`.
 
 Run `scripts/build-dxvk.sh` again when `DXVK_COMMIT` or `patches/dxvk/` changes. vkd3d-proton isn't built here: it comes from GE-Proton as above.
+
+### For ARM64 (aarch64) Linux
+
+```bash
+scripts/build-wine-arm64.sh    # after scripts/build-wine.sh: installed into build/arm64/wine-root
+```
+
+It cross-compiles on an x86-64 computer, from the same patched source, and builds DXVK, OpenAL Soft, FFmpeg and the ARM JIT for aarch64 when they're missing or their versions changed. Unpack two things by hand first: llvm-mingw into `build/arm64/llvm-mingw`, and GE-Proton's aarch64 build (`GE_ARM64_VERSION` in `scripts/common.sh`) into `build/arm64/ge`.
+
+After changing `patches/dxvk/` or `patches/openal/`, run `scripts/build-dxvk.sh --arm64` or `scripts/build-openal.sh --arm64` yourself.
+
+### Web pages
+
+`scripts/test-web.sh` runs the web tests on your build, on a virtual display. `scripts/update-electron.sh --check` says whether there is a newer supported Electron, and `scripts/update-electron.sh latest` changes to it once the web tests pass with it.
 
 ### DOSBox-X
 
@@ -48,14 +62,14 @@ Builds wine-pogue's own DOSBox-X (`DOSBOX_X_COMMIT`, with `patches/dosbox-x/`) i
 ## Making a runner
 
 ```bash
-scripts/make-runner.sh ~/.local/share/lutris/runners/wine            # wine-<version>, everything
-scripts/make-runner.sh --no-gecko ~/runners                          # without Wine Gecko (the normal runner)
-scripts/make-runner.sh --64only ~/runners wine-dev-64only            # 64-bit apps only, with a folder name of your own
+scripts/make-runner.sh ~/.local/share/lutris/runners/wine            # wine-<version>
+scripts/make-runner.sh ~/runners wine-dev                            # with a folder name of your own
+scripts/make-runner.sh --arm64 ~/runners                             # wine-<version>-aarch64, for ARM64 Linux
 ```
 
-It stages the build as one runner folder: `bin/wine`, `lib/wine/<arch>-windows` with DXVK's and vkd3d-proton's DLLs in place of Wine's own, and `share/wine` with `share/wine/uwp` (`uwptool.py` and the `apps/` defaults). Any launcher can use it like a release (see [Other launchers](Other-launchers)).
+It stages the build as one runner folder: `bin/wine`, `lib/wine/<arch>-windows` with DXVK's and vkd3d-proton's DLLs in place of Wine's own, and `share/wine` with Electron and `share/wine/uwp` (`uwptool.py` and the `apps/` defaults). Any launcher can use it like a release (see [Other launchers](Other-launchers)).
 
-[Pogue](https://github.com/geoffwoollams/pogue) can use your checkout directly: choose its folder in Pogue's Settings, or set `WINE_UWP_DIR` to it. Pogue makes a runner from your build with `scripts/make-runner.sh` and uses `scripts/uwptool.py` and `apps/` straight from the checkout.
+[Pogue](https://github.com/geoffwoollams/pogue) can use your checkout directly: set `WINE_UWP_DIR` to it, or `custom_runtime` in `~/.config/pogue/settings.json`. Pogue makes a runner from your build with `scripts/make-runner.sh` and uses `scripts/uwptool.py` and `apps/` straight from the checkout.
 
 For a quick test without a launcher:
 
@@ -66,13 +80,13 @@ scripts/test-run.sh ~/Downloads/Game.msixbundle 60     # unpacked first; stopped
 
 `scripts/test-run.sh` stages the build as a runner in `build/runner/wine-dev` (again whenever the build, `uwptool.py` or `apps/` are newer) and starts the app the way launchers do, logging each run.
 
-### All three release archives
+### The release archives
 
 ```bash
 scripts/package-release.sh
 ```
 
-Packs the build three ways into `dist/`, each with a `.sha256`: `wine-pogue-runner-x86_64.tar.xz` (no Wine Gecko), `wine-pogue-runner-gecko-x86_64.tar.xz` and `wine-pogue-runner-64only-x86_64.tar.xz`, plus `dist/NOTES.md`. Each archive holds a `SOURCE.txt` saying where the source of every part comes from. It refuses to run with uncommitted changes in `patches/`, `docker/` or `scripts/` (a runner's source must match a commit), and when the build's version isn't the one `scripts/common.sh` names.
+Packs both builds into `dist/`, each with a `.sha256`: `wine-pogue-runner-x86_64.tar.xz` and `wine-pogue-runner-aarch64.tar.xz` (left out with `--no-arm64`), plus `dist/NOTES.md`. Each archive holds a `SOURCE.txt` saying where the source of every part comes from. It refuses to run with uncommitted changes in `patches/`, `docker/`, `scripts/` or `webengine/` (a runner's source must match a commit), and when a build's version isn't the one `scripts/common.sh` names or it wasn't made from the patches in `patches/wine/`.
 
 ## The repository
 
@@ -83,6 +97,7 @@ Packs the build three ways into `dist/`, each with a `.sha256`: `wine-pogue-runn
 | `patches/dynarmic/` | Changes to dynarmic, the ARM JIT that runs phone and Windows RT apps' ARM code |
 | `patches/dosbox-x/` | Changes to DOSBox-X (drawing into wine-pogue's window, ...) |
 | `scripts/` | The build scripts, `common.sh` (every pinned version), `uwptool.py` (the runner's helper) and code generators |
+| `webengine/` | The scripts Electron runs to show apps' web pages, and the web tests |
 | `docker/` | The containers everything is built in |
 | `apps/` | Settings for particular apps, which the runner carries: see [`apps/README.md`](https://github.com/geoffwoollams/wine-pogue/blob/main/apps/README.md) |
 | `phone/` | wine-pogue's Windows Phone runtime (Silverlight and XNA apps) |
@@ -116,8 +131,6 @@ To turn a change into a patch:
 5. Build again with `scripts/build-wine.sh`.
 
 Fix an earlier patch in place only when the change belongs to it; otherwise add a new one.
-
-If `uwpweb` fails to link with undefined QuickJS symbols (`JS_FreeValue` ...), `touch build/src/wine/dlls/uwpweb/Makefile.in` and build again.
 
 ## Downloads
 

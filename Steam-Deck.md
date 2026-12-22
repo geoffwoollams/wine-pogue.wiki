@@ -14,7 +14,7 @@ This page is for using wine-pogue on its own, as a non-Steam game.
 
 Do this in **Desktop Mode**.
 
-1. Download and extract a runner (the standard one plays everything except web views; see [Other launchers](Other-launchers#which-runner-to-download)):
+1. Download and extract a runner (the x86_64 one; see [Other launchers](Other-launchers#which-runner-to-download)):
 
    ```bash
    mkdir -p ~/Games/runners
@@ -47,7 +47,6 @@ Do this in **Desktop Mode**.
 
 ## Tips
 
-- DOS games and Windows 3.x programs need the standard runner (or the Gecko one), not `-64only`.
 - For a DOS game, the [options](Options#dos-games) go in the script with `export`, for example `export WINEDOSBOX_SHADER=none`.
 - Games start full screen. The title bar that slides down from the top, and the in-game menu's **Quit Game**, close games that have no way out of their own.
 - wine-pogue needs a Vulkan driver, which SteamOS has.

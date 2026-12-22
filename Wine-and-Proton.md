@@ -11,7 +11,8 @@ wine-pogue is upstream Wine (the release named in its version: `wine-12.0-rc2-po
 - **One title bar and one in-game menu** for every kind of game, and controller support everywhere, including games that only know the keyboard and mouse.
 - **DXVK and vkd3d-proton built in**, so Direct3D 10, 11 and 12 run on Vulkan with nothing to install into the prefix. For Store apps wine-pogue always uses its own copies (DXVK patched to draw into a Store app's window), even when a launcher installed others.
 - **Audio and video built in** with FFmpeg, so no GStreamer plugins are needed.
-- **No Gecko or Mono dialog.** wine-pogue doesn't offer to download them when they're missing (`WINE_UWP_ADDON_DOWNLOAD=1` brings it back). Web views come with the `-gecko` runner instead.
+- **Today's web in apps.** WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control show their pages with Electron (Chromium), H.264 video included, instead of Wine Gecko. It's in the runner.
+- **No Mono dialog.** wine-pogue doesn't offer to download Wine Mono when it's missing (`WINE_UWP_ADDON_DOWNLOAD=1` brings the dialog back).
 
 Everything wine-pogue adds is listed in the [README](https://github.com/geoffwoollams/wine-pogue#what-wine-pogue-adds-to-wine), and every option in [Options](Options).
 

@@ -32,7 +32,7 @@ python3 "$RUNNER/share/wine/uwp/uwptool.py" fetch-frameworks ~/.local/share/wine
 WINEPREFIX=~/Games/prefixes/retro "$RUNNER/bin/wine" 'C:\windows\syswow64\win16rt.exe' --all
 ```
 
-`fetch-frameworks` skips anything the folder already has at that version or newer, and prints a line for each: `DOWNLOADED`, `HAVE` or `FAILED`. `win16rt --all` needs a runner with 32-bit support (not `-64only`).
+`fetch-frameworks` skips anything the folder already has at that version or newer, and prints a line for each: `DOWNLOADED`, `HAVE` or `FAILED`.
 
 Then copy these folders to the same places on the offline computer:
 
@@ -42,7 +42,7 @@ Then copy these folders to the same places on the offline computer:
 ~/.cache/wine/win16
 ```
 
-and the runner itself, of course. On the offline computer, set:
+and the runner itself, of course. Electron, which shows the web pages in apps, is in the runner. On the offline computer, set:
 
 ```bash
 export WINE_NO_RUNTIME_DOWNLOADS=1

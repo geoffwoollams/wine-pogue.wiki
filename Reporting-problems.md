@@ -32,7 +32,7 @@ Add these to `WINEDEBUG`, separated by commas:
 | Channel | For |
 |---|---|
 | `+twinapi` | Store apps: the app host and the WinRT classes wine-pogue adds |
-| `warn+uwpweb` | Web views; add `WINE_UWP_WEB_DEBUG=1` for the pages' script errors, console output and frames |
+| `+webengine` | Web pages in apps: Electron's start, and the pages' script errors and console output. Add `+uwpweb` for Store apps' WebView, `+webview2` for WebView2, `+mshtml` for Internet Explorer's control |
 | `+xgameruntime` | GDK games (Minecraft for Windows' GDK builds) |
 | `+winevdm` | DOS games and Windows 3.x programs |
 | `+win16rt` | Downloading the Windows 3.x runtimes and DOSBox-X |
@@ -44,12 +44,12 @@ For Xbox Live, `WINE_UWP_XBL_LOG=1` lists each request the offline Xbox Live ans
 Example, a Store app with a web view that stays blank:
 
 ```bash
-WINEDEBUG=err+all,fixme+all,+twinapi,warn+uwpweb WINE_UWP_WEB_DEBUG=1 wine Game.exe 2>&1 | tee ~/game.log
+WINEDEBUG=err+all,fixme+all,+twinapi,+webengine,+uwpweb wine Game.exe 2>&1 | tee ~/game.log
 ```
 
 ## Things worth checking first
 
-- **The right runner?** Web pages in a game need `wine-pogue-runner-gecko`; 32-bit apps, DOS and Windows 3.x games don't run on `-64only`.
+- **An old runner?** In releases up to 12.0-rc3-pogue19, web pages in a game needed the `-gecko` runner, and 32-bit apps, DOS and Windows 3.x games didn't run on `-64only`. Newer ones have one runner that does it all.
 - **The right executable?** Some packages carry more than one. The log names the right one when you've picked another.
 - **Changed files?** Wine checks a Store app's executables and DLLs against the package's own list as it first starts, and names in the log any that were changed or added after install. You can check every file yourself:
 
@@ -62,7 +62,7 @@ WINEDEBUG=err+all,fixme+all,+twinapi,warn+uwpweb WINE_UWP_WEB_DEBUG=1 wine Game.
 
 ## What to put in an issue
 
-- **wine-pogue's version**: `~/path/to/wine-<version>/bin/wine --version`, and which runner (standard, `-gecko` or `-64only`).
+- **wine-pogue's version**: `~/path/to/wine-<version>/bin/wine --version`, and which runner (`x86_64` or `aarch64`).
 - **The game**: its name and version, and for a Store app its package name (the folder's name, or `uwptool.py info`); what kind of package it came from (`.appx`, `.msixbundle`, `.xap`, a GDK game's folder, a DOS or Windows 3.x program).
 - **How you started it**: Pogue, Lutris, Heroic, Bottles, Steam or a terminal, and any options you set.
 - **Your system**: distribution, graphics card and driver (Mesa or NVIDIA's, and their versions), desktop (X11 or Wayland), and the controller if it's about input.

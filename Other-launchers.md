@@ -6,17 +6,18 @@ If you'd rather not do any of this by hand, [Pogue](https://github.com/geoffwool
 
 ## Which runner to download
 
-Each [release](https://github.com/geoffwoollams/wine-pogue/releases) has three runner archives. Each holds one folder, which is the name launchers list it under.
+Each [release](https://github.com/geoffwoollams/wine-pogue/releases) has one runner for each kind of computer, with everything in it. Each archive holds one folder, which is the name launchers list it under.
 
 | Archive | Folder | For |
 | --- | --- | --- |
-| **`wine-pogue-runner-x86_64.tar.xz`** (recommended) | `wine-<version>` | 64-bit and 32-bit apps, DOS and Windows 3.x games. Web views (WebView, WebView2, some games' ads) stay empty. |
-| `wine-pogue-runner-gecko-x86_64.tar.xz` | `wine-<version>-gecko` | The same with Wine Gecko, for apps that show web pages (about 80 MB more to download). |
-| `wine-pogue-runner-64only-x86_64.tar.xz` | `wine-<version>-64only` | 64-bit apps only, without web views: the smallest. No 32-bit apps, DOS or Windows 3.x games. |
+| **`wine-pogue-runner-x86_64.tar.xz`** | `wine-<version>` | x86-64 computers (nearly every PC, and the Steam Deck): 64-bit, 32-bit and ARM apps, DOS and Windows 3.x games, with web pages in apps (WebView, WebView2, some games' ads) |
+| `wine-pogue-runner-aarch64.tar.xz` | `wine-<version>-aarch64` | ARM64 (aarch64) computers: the same apps, x86 ones through FEX. Tested only under emulation so far, never on a real ARM64 computer. DOS games don't run on it yet: there is no DOSBox-X build for ARM64 |
 
 `<version>` is the release, for example `wine-12.0-rc2-pogue18`. A `.sha256` file sits beside each archive.
 
-wine-pogue doesn't offer to download Wine Gecko or Mono when they're missing. Set `WINE_UWP_ADDON_DOWNLOAD=1` to get that dialog back.
+Releases up to 12.0-rc3-pogue19 had three runners: a standard one, `-gecko` for web pages, and `-64only`. The one runner replaces them all.
+
+Wine Gecko isn't needed: Electron, in the runner, shows web pages. wine-pogue doesn't offer to download Wine Mono when it's missing. Set `WINE_UWP_ADDON_DOWNLOAD=1` to get that dialog back.
 
 ## What every launcher needs
 

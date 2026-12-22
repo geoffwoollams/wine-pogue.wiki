@@ -2,7 +2,7 @@
 
 wine-pogue runs DOS games and Windows 3.x programs the way you start any Windows program: `wine GAME.EXE`. Wine's **winevdm** sees which kind of program it is, runs Windows 3.x programs with Wine's 16-bit support, and hands DOS games to wine-pogue's own **DOSBox-X**.
 
-Both need a runner with 32-bit support: the standard one or the one with Gecko, not `-64only`.
+Both run on wine-pogue's one runner, with nothing to add.
 
 In [Pogue](https://github.com/geoffwoollams/pogue) all of this has menus: see Pogue's [DOS games](https://github.com/geoffwoollams/pogue/wiki/DOS-games) and [Old Windows](https://github.com/geoffwoollams/pogue/wiki/Old-Windows) pages. Whole Windows 3.x to ME installs booted in DOSBox-X are a Pogue feature, so they're covered there.
 

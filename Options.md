@@ -147,21 +147,18 @@ WINE_UWP_LOCATION=51.5072,-0.1276,1000,manual wine App.exe
 | Variable | Effect |
 |---|---|
 | `WINE_UWP_WEB_BLOCK=name;name` | More web addresses web views refuse (a name matches its subdomains), added to the built-in telemetry list; `0` refuses nothing |
-| `WINE_UWP_WEB_DEBUG=1` | With `WINEDEBUG=warn+uwpweb`: web pages' script errors, unhandled promise rejections, console output and frames in the log |
-| `WINE_UWP_WEB_CONVERT=0` | Don't convert web pages' scripts for current browsers into ES5, and give pages no polyfills |
 | `WINE_UWP_WEB_USER_AGENT=...` | The user agent web views send and report (default: Windows' WebView's) |
-| `WINE_UWP_WEBVIEW2=wine` | Give apps WebView2 on Wine Gecko instead of their own WebView2 library, which finds no Edge. Experimental |
 | `WINE_UWP_ADS=local` | Answer the Unity ad SDK of Microsoft's casual games in the process: a rewarded video counts as watched at once and banners stay empty |
 
-Web views need the runner with Wine Gecko (`wine-pogue-runner-gecko`).
+Web pages in apps (WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control) are shown by Electron, which is in the runner. For their console output and script errors in the log, use `WINEDEBUG=+webengine` (see [Reporting problems](Reporting-problems)).
 
 ## Downloads
 
 | Variable | Effect |
 |---|---|
-| `WINE_NO_RUNTIME_DOWNLOADS=1` | Don't download the Windows 3.x runtimes (Visual Basic, Entertainment Packs), S3's and Creative's Windows 3.1 drivers or DOSBox-X; use only what is already downloaded. `downloads.txt` isn't fetched either |
+| `WINE_NO_RUNTIME_DOWNLOADS=1` | Don't download the Windows 3.x runtimes (Visual Basic, Entertainment Packs), S3's and Creative's Windows 3.1 drivers, DOSBox-X or a newer Electron; use only what is already downloaded. `downloads.txt` isn't fetched either |
 | `WINE_POGUE_DOWNLOADS_URL=https://...` | Fetch `downloads.txt` from this address instead of wine-pogue-downloads' |
-| `WINE_UWP_ADDON_DOWNLOAD=1` | Offer to download Wine Gecko or Mono when they're missing, as plain Wine does |
+| `WINE_UWP_ADDON_DOWNLOAD=1` | Offer to download Wine Mono when it's missing, as plain Wine does |
 
 See [Offline machines](Offline-machines).
 
