@@ -17,7 +17,6 @@
 - [Wine and Proton](Wine-and-Proton)
 
 **Contributing**
-- [Building](Building)
 
 **Pogue**
 - [Pogue's wiki](https://github.com/geoffwoollams/pogue/wiki)

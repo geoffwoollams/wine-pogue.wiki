@@ -31,4 +31,3 @@ Downloads are on the [releases page](https://github.com/geoffwoollams/wine-pogue
 
 ## Contributing
 
-- [Building](Building): building wine-pogue from source, and the patches
