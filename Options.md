@@ -112,6 +112,18 @@ WINE_OVERLAY_TITLE="My Game" WINE_OVERLAY_ICON=~/Pictures/my-game.png wine Game.
 | `WINE_UWP_BLOCK_ADS=1` | No ads: ad networks' server names don't resolve, so an app's ads don't load and the rest of its network works. A list instead of `1` (`name;name`, a name matching its subdomains) blocks those names too |
 | `WINE_REPORT_HOSTNAMES=1` | Report the PC's real IP addresses to the app (off by default) |
 
+### Ports
+
+wine-pogue players on the same network find each other by themselves. If a computer has a firewall, it has to let these in:
+
+| For | Ports | To turn it off |
+|---|---|---|
+| Games made for Steam: friends, lobbies and multiplayer | UDP 47624 for finding players, and a TCP port that is a different one each time | `WINE_UWP_STEAM_LAN=0` |
+| Old games that used GameSpy: the list of servers | UDP 47592 for finding servers, and the port the game itself plays on | `WINE_UWP_GAMESPY_FAKE=0` |
+| [DOS games over IPX](DOS-and-Windows-3x#network-play-ipx) | UDP 213, only on the computer that hosts | don't set `WINEDOSBOX_IPX` |
+
+As the TCP port of Steam games can't be named, let in everything from the other player's computer instead: `sudo ufw allow from 192.168.1.20` with ufw, for example. Do this only for a computer you trust.
+
 Two players on one LAN, each with their own name:
 
 ```bash
