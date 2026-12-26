@@ -14,6 +14,8 @@ Using Pogue? Its [offline installer](https://github.com/geoffwoollams/pogue/wiki
 | The Windows 3.x runtimes (Visual Basic, Entertainment Pack libraries) | `win16rt` | `~/.cache/wine/win16`, then copied into each prefix |
 | S3's and Creative's Windows 3.1 drivers (for Pogue's whole Windows 3.1) | `win16rt` | `~/.cache/wine/win16` |
 | wine-pogue's DOSBox-X | `win16rt` | `~/.cache/wine/win16`, unpacked into `~/.local/share/wine-pogue/dosbox-x` |
+| The runtimes older games ask for: Visual C++ 2005 to 2022 (MFC), Visual Basic 5/6 and its controls, NVIDIA PhysX legacy, Wine Mono, DirectX June 2010 | `uwptool.py`, when a game needs one | `~/.local/share/wine-pogue/frameworks` |
+| A newer Electron than the runner's, when there is one (for [web pages](Web-pages-in-apps)) | `uwptool.py` | `~/.local/share/wine-pogue/electron` |
 | `downloads.txt` | `win16rt` and `uwptool.py`, at most once a day | `~/.cache/wine-pogue/downloads.txt` |
 
 Every file is checked against a known SHA-256 before it's used.
@@ -23,9 +25,10 @@ Every file is checked against a known SHA-256 before it's used.
 On a computer with the internet, with a runner extracted (`RUNNER` is its folder):
 
 ```bash
-RUNNER=~/Games/runners/wine-12.0-rc2-pogue18
+RUNNER=~/Games/runners/wine-12.0-rc3-pogue20
 
-# framework packages (x64, x86 and ARM), the .NET Core runtime, WinRT metadata and OpenH264
+# framework packages (x64, x86 and ARM), the .NET Core runtime, WinRT metadata, OpenH264,
+# the older games' runtimes and a newer Electron when there is one
 python3 "$RUNNER/share/wine/uwp/uwptool.py" fetch-frameworks ~/.local/share/wine-pogue/frameworks
 
 # the Windows 3.x runtimes, DOSBox-X and the Windows 3.1 drivers
@@ -39,10 +42,11 @@ Then copy these folders to the same places on the offline computer:
 ```text
 ~/.local/share/wine-pogue/frameworks
 ~/.local/share/wine-pogue/dosbox-x
+~/.local/share/wine-pogue/electron
 ~/.cache/wine/win16
 ```
 
-and the runner itself, of course. Electron, which shows the web pages in apps, is in the runner. On the offline computer, set:
+(the `electron` folder is only there when a newer one than the runner's was fetched), and the runner itself, of course. On the offline computer, set:
 
 ```bash
 export WINE_NO_RUNTIME_DOWNLOADS=1
@@ -54,7 +58,7 @@ A framework only a Windows PC has (not published by Microsoft) can be copied fro
 
 ## downloads.txt
 
-Where to find each file, and its checksum, is built into wine-pogue. On top of that, [`downloads.txt`](https://github.com/geoffwoollams/wine-pogue-downloads/blob/main/downloads.txt) on the main branch of [wine-pogue-downloads](https://github.com/geoffwoollams/wine-pogue-downloads) can add other sources, replace a file that moved, or offer a newer DOSBox-X build, without a new wine-pogue release. wine-pogue keeps an identical copy in its own repository for releases before pogue17, which only look there.
+Where to find each file, and its checksum, is built into wine-pogue. On top of that, [`downloads.txt`](https://github.com/geoffwoollams/pogue-data/blob/main/downloads.txt) on the main branch of [pogue-data](https://github.com/geoffwoollams/pogue-data) can add other sources, replace a file that moved, or offer a newer DOSBox-X or Electron, without a new wine-pogue release. wine-pogue keeps an identical copy in its own repository for releases before pogue17, which only look there.
 
 `win16rt` and `uwptool.py` fetch it at most once a day into `~/.cache/wine-pogue/downloads.txt`, try its sources first, and fall back to the built-in ones.
 
@@ -64,7 +68,7 @@ Each line is:
 <name> <version> <sha256> <min-pogue> <source> [<source> ...]
 ```
 
-- **name**: what the file is: `dosbox-x`, a Windows 3.x archive by its file name (`vb3run.exe` ...), `framework/<package name>/<x64|x86|arm>`, `clr/...` or `codec/...`;
+- **name**: what the file is: `dosbox-x`, `electron/x64`, a Windows 3.x archive by its file name (`vb3run.exe` ...), `framework/<package name>/<x64|x86|arm>`, `clr/...` or `codec/...`;
 - **version**: the file's version;
 - **sha256**: what the file must hash to; nothing that doesn't is used;
 - **min-pogue**: the oldest wine-pogue release number (the N of `-pogueN`) the line is for; 0 for any;

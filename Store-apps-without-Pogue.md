@@ -5,7 +5,7 @@ Pogue sets Store apps up for you. Without it, all wine-pogue needs is the app's 
 The examples below use `RUNNER` for the runner's folder, for example:
 
 ```bash
-RUNNER=~/.local/share/lutris/runners/wine/wine-12.0-rc2-pogue18
+RUNNER=~/.local/share/lutris/runners/wine/wine-12.0-rc3-pogue20
 ```
 
 ## Unpacking a package

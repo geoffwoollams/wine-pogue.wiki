@@ -43,7 +43,7 @@ Do this in **Desktop Mode**.
 
 5. Back in Gaming Mode, the game is in your library under **Non-Steam**.
 
-> These steps follow from how Steam runs non-Steam games and haven't been tested step by step with wine-pogue alone. Pogue's **Add to Steam** does the same for you, with the game's artwork.
+> These steps follow from how Steam runs non-Steam games rather than anything wine-pogue does itself. Pogue's **Add to Steam** does the same for you, with the game's artwork.
 
 ## Tips
 

@@ -6,18 +6,13 @@ If you'd rather not do any of this by hand, [Pogue](https://github.com/geoffwool
 
 ## Which runner to download
 
-Each [release](https://github.com/geoffwoollams/wine-pogue/releases) has one runner for each kind of computer, with everything in it. Each archive holds one folder, which is the name launchers list it under.
+Each [release](https://github.com/geoffwoollams/wine-pogue/releases) has one runner, with everything in it: **`wine-pogue-runner-x86_64.tar.xz`**, for 64-bit Linux on x86-64 (nearly every PC, and the Steam Deck). It runs 64-bit, 32-bit and ARM apps, DOS and Windows 3.x games, and shows web pages in apps.
 
-| Archive | Folder | For |
-| --- | --- | --- |
-| **`wine-pogue-runner-x86_64.tar.xz`** | `wine-<version>` | x86-64 computers (nearly every PC, and the Steam Deck): 64-bit, 32-bit and ARM apps, DOS and Windows 3.x games, with web pages in apps (WebView, WebView2, some games' ads) |
-| `wine-pogue-runner-aarch64.tar.xz` | `wine-<version>-aarch64` | ARM64 (aarch64) computers: the same apps, x86 ones through FEX. Tested only under emulation so far, never on a real ARM64 computer. DOS games don't run on it yet: there is no DOSBox-X build for ARM64 |
-
-`<version>` is the release, for example `wine-12.0-rc2-pogue18`. A `.sha256` file sits beside each archive.
+The archive holds one folder, `wine-<version>` (for example `wine-12.0-rc3-pogue20`), which is the name launchers list it under. A `.sha256` file sits beside the archive.
 
 Releases up to 12.0-rc3-pogue19 had three runners: a standard one, `-gecko` for web pages, and `-64only`. The one runner replaces them all.
 
-Wine Gecko isn't needed: Electron, in the runner, shows web pages. wine-pogue doesn't offer to download Wine Mono when it's missing. Set `WINE_UWP_ADDON_DOWNLOAD=1` to get that dialog back.
+Wine Gecko isn't needed: Electron, in the runner, shows [web pages](Web-pages-in-apps). wine-pogue doesn't offer to download Wine Mono when it's missing. Set `WINE_UWP_ADDON_DOWNLOAD=1` to get that dialog back.
 
 ## What every launcher needs
 
@@ -76,13 +71,13 @@ curl -L https://github.com/geoffwoollams/wine-pogue/releases/latest/download/win
 
 Restart Bottles, then in the bottle's settings choose `wine-<version>` as its **Runner**, and add the game's executable to the bottle. Options go in the bottle's environment variables.
 
-> Not tested here: Bottles' menus change between versions, so the names above may differ in yours. The Flatpak Bottles can only see the folders it has been given access to, so keep the game somewhere it can reach (or give it access with Flatseal).
+> Bottles' menus change between versions, so the names above may differ in yours. The Flatpak Bottles can only see the folders it has been given access to, so keep the game somewhere it can reach (or give it access with Flatseal).
 
 ## Faugus Launcher
 
 Faugus Launcher starts games through umu-launcher with Proton builds, and as far as we know it has no setting for a plain Wine build such as wine-pogue. wine-pogue isn't a Proton build (see [Wine and Proton](Wine-and-Proton)), so it won't appear in its list of runners.
 
-> Not tested here. If your version of Faugus can use a custom Wine, the steps are the same as for the launchers above. Otherwise use Pogue, another launcher, or a script (as for Steam below).
+> If your version of Faugus can use a custom Wine, the steps are the same as for the launchers above. Otherwise use Pogue, another launcher, or a script (as for Steam below).
 
 ## Steam, as a non-Steam game
 

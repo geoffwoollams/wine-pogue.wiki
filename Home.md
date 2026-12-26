@@ -6,7 +6,7 @@ wine-pogue is a patched Wine 12 for Linux that runs Windows software from every 
 
 **Just want to play?** Use [Pogue](https://github.com/geoffwoollams/pogue), wine-pogue's own game library. It downloads wine-pogue, keeps it up to date and sets games up for you. Its wiki is at [github.com/geoffwoollams/pogue/wiki](https://github.com/geoffwoollams/pogue/wiki).
 
-This wiki is for using wine-pogue on its own: in another launcher, from a terminal, on a Steam Deck without Pogue, or building it yourself.
+This wiki is for using wine-pogue on its own: in another launcher, from a terminal, or on a Steam Deck without Pogue.
 
 Downloads are on the [releases page](https://github.com/geoffwoollams/wine-pogue/releases).
 
@@ -21,6 +21,8 @@ Downloads are on the [releases page](https://github.com/geoffwoollams/wine-pogue
 ## Playing
 
 - [Controllers and the in-game menu](Controllers-and-the-in-game-menu)
+- [Web pages in apps](Web-pages-in-apps): Electron in place of Wine Gecko
+- [Playing old games together](Playing-old-games-together): Steam, GOG, Games for Windows Live, GameSpy and DirectPlay, offline and on your network
 - [Options](Options): every `WINE_*` and `WINEDOSBOX_*` setting
 - [Tested apps](Tested-apps): what has been tried so far
 
@@ -28,6 +30,4 @@ Downloads are on the [releases page](https://github.com/geoffwoollams/wine-pogue
 
 - [Reporting problems](Reporting-problems): logs, debug channels and what to put in an issue
 - [Wine and Proton](Wine-and-Proton): how wine-pogue differs, and sharing prefixes
-
-## Contributing
 

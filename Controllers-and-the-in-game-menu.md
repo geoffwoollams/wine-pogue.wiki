@@ -13,7 +13,7 @@ Using Pogue? Its own page covers the same menu and Pogue's controller settings: 
 | Switch | **−** and **A** |
 | Keyboard | **Shift+Esc** |
 
-With the mouse or touch, move to the very top of the screen (or swipe down from the top) and the title bar slides down; over DOS games, Store apps and Windows 3.x programs it has a menu button (three lines) that opens it too.
+With the mouse or touch: in full screen, rest the pointer at the very top of the screen and move it onto the small tab that shows (or swipe down from the top), and the title bar slides down. In a window the bar is where the window frame would be. Its menu button (three lines) opens the menu. Ordinary Windows programs have it too; games drawn by the graphics card keep your desktop's frame in a window, and programs that draw a title bar of their own keep theirs, so use the keys there. `WINE_OVERLAY_BAR=0` turns the bar off for ordinary Windows programs.
 
 The game never gets that B. A controller that disconnects during a game also opens the menu, with the game paused.
 
@@ -29,6 +29,8 @@ In the menu, move with the D-pad or stick and choose with **A**. **B**, **Esc** 
 - **Screenshot**: a PNG of the game without the menu, in `~/Pictures/Screenshots` (your desktop's pictures folder).
 - **Achievements**: in games signed in to Xbox Live, with your gamertag and picture at the top.
 - **Quit Game**, which asks first. For games with no way out of their own.
+
+The menu's stripes drift slowly and come to rest after five minutes with nothing pressed; `WINE_OVERLAY_MOTION=0` keeps them still.
 
 The time is shown at the top, and the battery on a laptop or Steam Deck.
 

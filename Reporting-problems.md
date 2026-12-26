@@ -50,6 +50,7 @@ WINEDEBUG=err+all,fixme+all,+twinapi,+webengine,+uwpweb wine Game.exe 2>&1 | tee
 ## Things worth checking first
 
 - **An old runner?** In releases up to 12.0-rc3-pogue19, web pages in a game needed the `-gecko` runner, and 32-bit apps, DOS and Windows 3.x games didn't run on `-64only`. Newer ones have one runner that does it all.
+- **A web page that stays blank?** See [Web pages in apps](Web-pages-in-apps#troubleshooting).
 - **The right executable?** Some packages carry more than one. The log names the right one when you've picked another.
 - **Changed files?** Wine checks a Store app's executables and DLLs against the package's own list as it first starts, and names in the log any that were changed or added after install. You can check every file yourself:
 
@@ -62,7 +63,7 @@ WINEDEBUG=err+all,fixme+all,+twinapi,+webengine,+uwpweb wine Game.exe 2>&1 | tee
 
 ## What to put in an issue
 
-- **wine-pogue's version**: `~/path/to/wine-<version>/bin/wine --version`, and which runner (`x86_64` or `aarch64`).
+- **wine-pogue's version**: `~/path/to/wine-<version>/bin/wine --version`, and where it came from (Pogue, or the release archive).
 - **The game**: its name and version, and for a Store app its package name (the folder's name, or `uwptool.py info`); what kind of package it came from (`.appx`, `.msixbundle`, `.xap`, a GDK game's folder, a DOS or Windows 3.x program).
 - **How you started it**: Pogue, Lutris, Heroic, Bottles, Steam or a terminal, and any options you set.
 - **Your system**: distribution, graphics card and driver (Mesa or NVIDIA's, and their versions), desktop (X11 or Wayland), and the controller if it's about input.

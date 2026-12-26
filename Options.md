@@ -56,6 +56,8 @@ WINE_EMULATE_MODESET=2 WINE_256COLORS=1 WINE_SCALE_GAME=1 wine GAME.EXE
 | `WINEDOSBOX_SHADER=name` | The picture's shader: `none` for sharp pixels, or another of DOSBox-X's shaders, such as `crt-geom` for a curved screen (default `crt-lottes-flat`) |
 | `WINEDOSBOX_CYCLES=...` | The emulated PC's speed (e.g. `fixed 8000`); by default it suits the game's year |
 | `WINEDOSBOX_IPX=server` | IPX network play through DOSBox-X's IPX tunnel: one player's game uses `server`, the others that computer's address (UDP port 213) |
+| `WINEDOSBOX_CONF=dos.ems=false;cpu.core=normal` | Extra DOSBox-X settings for one game, each `<section>.<setting>=<value>`, separated by `;`; they come after wine-pogue's own. The known games list uses it for games with a quirk (Ultima VII wants no EMS). |
+| `WINEDOSBOX_PRE=mount d .. -t cdrom\|c:` | DOS commands (separated by `\|`) run in the game's folder just before it starts: a CD folder to mount, a drive to switch to. |
 | `WINEDOSBOX_VSYNC=0` | Show frames as soon as DOSBox draws them instead of in step with the display (which can tear) |
 | `WINE_CD_IMAGE=/path/game.cue` | The game's CD image (as above): DOS games find it as drive D:, with its CD music; Ctrl+F4 changes disc |
 | `WINEDOSBOX_CD_DRIVE=E` | The drive letter `WINE_CD_IMAGE` gets in DOS games, instead of D |
@@ -67,6 +69,8 @@ More in [DOS and Windows 3.x](DOS-and-Windows-3x).
 | Variable | Effect |
 |---|---|
 | `WINE_OVERLAY=0` | No in-game menu (View and B, Shift+Esc) for this game |
+| `WINE_OVERLAY_BAR=0` | No title bar of wine-pogue's on ordinary Windows programs; `=window` keeps it only on windows, `=fullscreen` only the one that slides down over full screen games |
+| `WINE_OVERLAY_MOTION=0` | The menu's stripes stay still (Pogue's **Reduce motion**) |
 | `WINE_OVERLAY_PAUSE=0` | The menu leaves the game running behind it instead of freezing it, and the game isn't told it lost the focus, so it doesn't pause itself either (Minecraft's default, for LAN and online worlds). The menu's **Pause Game** changes it for the game |
 | `WINE_OVERLAY_SUSPEND=0` | Store and phone apps are frozen at once by the menu, without being suspended first |
 | `WINE_OVERLAY_DISCONNECT=0` | A controller that disconnects doesn't open the menu |
@@ -110,6 +114,8 @@ WINE_OVERLAY_TITLE="My Game" WINE_OVERLAY_ICON=~/Pictures/my-game.png wine Game.
 | `WINE_UWP_BLOCK_NET=1` | No network beyond this computer: names other than `localhost` don't resolve, and connecting to anything but loopback fails as with the cable out. Set it empty or `0` to switch it off for a game whose defaults turn it on |
 | `WINE_UWP_NET_FAIL_MS=2000` | With `WINE_UWP_BLOCK_NET`, how long the first lookup of each refused name takes to fail (0 for none) |
 | `WINE_UWP_BLOCK_ADS=1` | No ads: ad networks' server names don't resolve, so an app's ads don't load and the rest of its network works. A list instead of `1` (`name;name`, a name matching its subdomains) blocks those names too |
+| `WINE_UWP_LAN_FRIENDS=0` | Don't announce yourself to, or list, the other wine-pogue players on your network. While Minecraft is open, your gamertag and offline user ID are otherwise broadcast on the local network (UDP 47584) |
+| `WINE_UWP_BLOCK_TELEMETRY=0` | Let apps reach the two telemetry servers Minecraft reports to, which are blocked in every app otherwise |
 | `WINE_REPORT_HOSTNAMES=1` | Report the PC's real IP addresses to the app (off by default) |
 
 Two players on one LAN, each with their own name:
@@ -129,6 +135,7 @@ WINE_UWP_BLOCK_NET=1 wine Game.exe
 | Variable | Effect |
 |---|---|
 | `WINE_UWP_LOCATION=lat,lon[,accuracy[,source]]` | The player's location, which apps get from `Geolocator` (Weather, maps, local news): degrees, the accuracy in metres (100 unless given) and where it came from (`wifi`, `ip`, `satellite`, `cellular` or `manual`). Unset: apps are told location is turned off |
+| `WINE_UWP_MC_SKIN=file.png`, `WINE_UWP_MC_SKIN_MODEL=classic\|slim` | Your own Minecraft skin (a 64x64, 64x32 or 128x128 PNG), worn in the game and seen by LAN players. Pogue sets it from your profile. Phones and consoles show it only with **Only show trusted skins** off |
 | `WINE_MESSAGEDIALOG_AUTO=Continue` | Answer an app's pop-up dialogs without showing them: the first button whose label starts with this text (or a button number). `WINE_MESSAGEDIALOG_AUTO=` (empty) shows them again for a game whose defaults set it |
 | `WINE_UWP_PICKER_AUTO=cancel` | Answer file and folder pickers without a dialog: `cancel`, or the Windows path of the file or folder to pick |
 | `WINE_UWP_NO_MICROPHONE=1` | The app sees a computer without a microphone |
@@ -142,22 +149,44 @@ A weather app set to London, a place chosen by hand, accurate to 1 km:
 WINE_UWP_LOCATION=51.5072,-0.1276,1000,manual wine App.exe
 ```
 
+## Old games' online services
+
+See [Playing old games together](Playing-old-games-together).
+
+| Variable | Effect |
+|---|---|
+| `WINE_UWP_STEAM_FAKE=0` | Turn off the offline Steam (Pogue's **Use the real Steam**), for a game run through a real Steam client |
+| `WINE_UWP_STEAM_LAN=0` | Steam games don't look for other players on your network |
+| `WINE_UWP_STEAM_INVITES=1` | Accept Steam game invitations without asking. |
+| `WINE_UWP_STEAM_LANGUAGE=name` | The language Steam games see (e.g. `german`, `schinese`; default: your system's language). |
+| `WINE_UWP_STEAM_DIR=folder` | Where the offline Steam keeps cloud saves, stats and achievements (default `~/.local/share/wine-pogue/steam`) |
+| `WINE_UWP_GOG_FAKE=0` | Games use their own GOG Galaxy files, which need the real Galaxy client |
+| `WINE_UWP_GOG_LAN=0` | Don't look for other wine-pogue players on the network for GOG games (no shared lobbies or peer-to-peer packets). |
+| `WINE_UWP_GOG_DIR=folder` | Where the offline GOG Galaxy keeps a game's stats, achievements and files (default `~/.local/share/wine-pogue/gog`). |
+| `WINE_UWP_GFWL_FAKE=0` | The offline Games for Windows Live signs nobody in |
+| `WINE_UWP_GFWL_DIR=folder` | Where it keeps profile settings and achievements (default `~/.local/share/wine-pogue/gfwl`) |
+| `WINE_UWP_GFWL_PORT=47640` | The UDP port its games are found on |
+| `WINE_UWP_GAMESPY_FAKE=0` | Turn off the stand-in for GameSpy |
+| `WINE_UWP_DISCORD_FAKE=0` | Turn off the offline Discord: games that look for Discord's local pipe find none, as in plain Wine. Otherwise it answers them (as the player named by `WINE_UWP_GAMERTAG`). |
+
 ## Web views
 
 | Variable | Effect |
 |---|---|
 | `WINE_UWP_WEB_BLOCK=name;name` | More web addresses web views refuse (a name matches its subdomains), added to the built-in telemetry list; `0` refuses nothing |
 | `WINE_UWP_WEB_USER_AGENT=...` | The user agent web views send and report (default: Windows' WebView's) |
+| `WINE_UWP_WEBVIEW2=package` | Leave WebView2 to the app's own library |
+| `WINE_UWP_ELECTRON=/path/to/folder` | Use another Electron (see [Web pages in apps](Web-pages-in-apps#options)) |
 | `WINE_UWP_ADS=local` | Answer the Unity ad SDK of Microsoft's casual games in the process: a rewarded video counts as watched at once and banners stay empty |
 
-Web pages in apps (WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control) are shown by Electron, which is in the runner. For their console output and script errors in the log, use `WINEDEBUG=+webengine` (see [Reporting problems](Reporting-problems)).
+Web pages in apps (WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control) are shown by Electron, which is in the runner. For their console output and script errors in the log, use `WINEDEBUG=+webengine` (see [Reporting problems](Reporting-problems)). More in [Web pages in apps](Web-pages-in-apps).
 
 ## Downloads
 
 | Variable | Effect |
 |---|---|
 | `WINE_NO_RUNTIME_DOWNLOADS=1` | Don't download the Windows 3.x runtimes (Visual Basic, Entertainment Packs), S3's and Creative's Windows 3.1 drivers, DOSBox-X or a newer Electron; use only what is already downloaded. `downloads.txt` isn't fetched either |
-| `WINE_POGUE_DOWNLOADS_URL=https://...` | Fetch `downloads.txt` from this address instead of wine-pogue-downloads' |
+| `WINE_POGUE_DOWNLOADS_URL=https://...` | Fetch `downloads.txt` from this address instead of pogue-data's |
 | `WINE_UWP_ADDON_DOWNLOAD=1` | Offer to download Wine Mono when it's missing, as plain Wine does |
 
 See [Offline machines](Offline-machines).

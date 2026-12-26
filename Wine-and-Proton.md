@@ -2,16 +2,18 @@
 
 ## wine-pogue and upstream Wine
 
-wine-pogue is upstream Wine (the release named in its version: `wine-12.0-rc2-pogue18` is Wine 12.0-rc2) with wine-pogue's patches on top, so it runs ordinary Windows programs too. What it adds:
+wine-pogue is upstream Wine (the release named in its version: `wine-12.0-rc3-pogue20` is Wine 12.0-rc3) with wine-pogue's patches on top, so it runs ordinary Windows programs too. What it adds:
 
 - **Store apps.** Microsoft Store (UWP) and Windows 8 apps start straight from their unpacked package, with the app host they expect, thousands of WinRT classes Wine lacks, their licence answered on your PC, Live tiles, and their framework packages found or downloaded. WinUI 2 is supported and WinUI 3 is in progress.
 - **Xbox Live, offline.** Games see you signed in as your own offline Xbox player; nothing reaches Microsoft. GDK games such as Minecraft for Windows get the game runtime they need (`xgameruntime.dll`) and GameInput.
 - **Windows Phone games**, Silverlight and XNA included, and **ARM-only apps** on x86 PCs through an ARM JIT.
+- **Old games' online parts.** Steam, GOG Galaxy, Games for Windows Live, GameSpy and DirectPlay are answered on your PC, and players on your network find each other: see [Playing old games together](Playing-old-games-together).
+- **A title bar and in-game menu on ordinary Windows programs** too.
 - **Old games done properly.** DOS games run in wine-pogue's own DOSBox-X instead of a DOSBox you install yourself; Windows 3.x programs are shown full screen and scaled up, on a 256-colour display, with MIDI music through a built-in synthesizer and their runtimes downloaded, and bugs in Wine's 16-bit support that broke games are fixed.
 - **One title bar and one in-game menu** for every kind of game, and controller support everywhere, including games that only know the keyboard and mouse.
 - **DXVK and vkd3d-proton built in**, so Direct3D 10, 11 and 12 run on Vulkan with nothing to install into the prefix. For Store apps wine-pogue always uses its own copies (DXVK patched to draw into a Store app's window), even when a launcher installed others.
 - **Audio and video built in** with FFmpeg, so no GStreamer plugins are needed.
-- **Today's web in apps.** WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control show their pages with Electron (Chromium), H.264 video included, instead of Wine Gecko. It's in the runner.
+- **Today's web in apps.** WebView, WebView2, Windows Phone's WebBrowser and Internet Explorer's control show their pages with Electron (Chromium), H.264 video included, instead of Wine Gecko. It's in the runner: see [Web pages in apps](Web-pages-in-apps).
 - **No Mono dialog.** wine-pogue doesn't offer to download Wine Mono when it's missing (`WINE_UWP_ADDON_DOWNLOAD=1` brings the dialog back).
 
 Everything wine-pogue adds is listed in the [README](https://github.com/geoffwoollams/wine-pogue#what-wine-pogue-adds-to-wine), and every option in [Options](Options).
